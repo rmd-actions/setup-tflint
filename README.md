@@ -39,6 +39,8 @@ A newline-delimited list of valid checksums (SHA256 hashes) for the downloaded T
 
 This ensures that the downloaded binary for a given version is a known build. If your job runs in multiple operating systems or architectures, include appropriate checksums for all of them.
 
+Checksums apply to the downloaded release archive. When set, the action downloads TFLint on every run and does not use the runner's tool cache.
+
 **Note:** Checksums ensure _immutability_, but do not verify integrity. To prove that checksums come from a known build in TFLint's official repository, use [GitHub’s Artifact Attestations](https://github.com/terraform-linters/tflint?tab=readme-ov-file#github-cli-recommended) or [cosign](https://github.com/terraform-linters/tflint?tab=readme-ov-file#cosign).
 
 
@@ -59,6 +61,8 @@ Default: `"false"`
 ### `cache`
 
 Enable caching of TFLint plugins. When enabled, the action will cache the plugin directory and restore it on subsequent runs based on the hash of your TFLint configuration file(s).
+
+The action may still download the TFLint executable on a plugin cache hit.
 
 Default: `"false"`
 
